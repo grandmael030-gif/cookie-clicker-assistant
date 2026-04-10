@@ -1,25 +1,28 @@
-# 🍪 Cookie Clicker Pro Assistant - Version Web
+# 🍪 Cookie Clicker Pro Assistant - Web version
 
-Version web privée qui ne nécessite **aucune publication** sur le Chrome Web Store.
+Private web version that **requires no publication** on the Chrome Web Store.
 
-## 🚀 Utilisation Simple
+## 🚀 Simple Use
 
-### Méthode 1 : Extension Développeur (Recommandé)
-1. Ouvrez Chrome → `chrome://extensions/`
-2. Activez "Mode développeur"
-3. "Charger l'extension non empaquetée"
-4. Sélectionnez ce dossier
-5. Ouvrez Cookie Clicker et cliquez sur l'icône 🍪
+### Method 1: Developer Extension (Recommended)
+1. Open Chrome → `chrome://extensions/`
+2. Enable "Developer Mode"
+3. "Load unpackaged extension"
+4. Select this folder
+5. Open Cookie Clicker and click on the icon 🍪
 
-### Méthode 2 : Page Web Locale
-1. Double-cliquez sur `index.html` pour l'ouvrir dans Chrome
-2. Ouvrez Cookie Clicker dans un autre onglet
-3. Revenez sur la page et cliquez "ACTIVER L'ASSISTANT"
+### Method 2: Local Web Page
+1. Double-click `index.html` to open it in Chrome
+2. Open Cookie Clicker in another tab
+3. Go back to the page and click "ACTIVATE THE WIZARD"
 
-### Méthode 3 : Bookmarklet (Favori)
-1. Créez un nouveau favori
-2. Dans l'URL, collez ce code :
-```javascript
+### Method 3: Bookmarklet
+1. Create a new favorite
+2. In the URL, paste this code:
+``javascript
 javascript:(function(){var s=document.createElement('script');s.src='https://votre-site.com/cca.js';document.body.appendChild(s);})();
-```
-3. Sur Cookie Clicker, cliquez le favori → l'assistant s'active
+``
+3. On Cookie Clicker, click the bookmark → the wizard activates
+
+
+IF YOU SEE SOME PROBLEMES SEND AN CHAT IN https://discord.gg/BxCA66mX
