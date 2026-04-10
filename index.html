@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Clicker Pro Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .cookie-icon {
+      font-size: 60px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #e67e22, #f39c12);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card h2 {
+      color: #e67e22;
+      margin-bottom: 15px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .activation-section {
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e67e22, #d35400);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(230, 126, 34, 0.6);
+    }
+
+    .btn-primary:disabled {
+      background: #444;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 24px;
+      font-size: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin: 5px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .status.success {
+      background: rgba(46, 204, 113, 0.2);
+      border: 1px solid #2ecc71;
+      color: #2ecc71;
+    }
+
+    .status.error {
+      background: rgba(231, 76, 60, 0.2);
+      border: 1px solid #e74c3c;
+      color: #e74c3c;
+    }
+
+    .status.info {
+      background: rgba(52, 152, 219, 0.2);
+      border: 1px solid #3498db;
+      color: #3498db;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .control-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 12px 15px;
+      border-radius: 10px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #444;
+      transition: .4s;
+      border-radius: 26px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #e67e22;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    input[type="range"] {
+      width: 100px;
+      margin: 0 10px;
+    }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .speed-value {
+      min-width: 30px;
+      text-align: center;
+      font-weight: bold;
+      color: #e67e22;
+    }
+
+    .instructions {
+      background: rgba(230, 126, 34, 0.1);
+      border-left: 4px solid #e67e22;
+      padding: 15px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 20px;
+    }
+
+    .instructions h3 {
+      color: #e67e22;
+      margin-bottom: 10px;
+    }
+
+    .instructions ol {
+      margin-left: 20px;
+      line-height: 1.8;
+    }
+
+    .instructions li {
+      margin-bottom: 5px;
+    }
+
+    .bookmarklet {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      word-break: break-all;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .bookmarklet:hover {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2ecc71;
+    }
+
+    .recommendation {
+      background: rgba(46, 204, 113, 0.1);
+      border-left: 3px solid #2ecc71;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+    }
+
+    .recommendation.warning {
+      background: rgba(231, 76, 60, 0.1);
+      border-left-color: #e74c3c;
+    }
+
+    .recommendation.info {
+      background: rgba(52, 152, 219, 0.1);
+      border-left-color: #3498db;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="cookie-icon">🍪</div>
+    <h1>Cookie Clicker Pro Assistant</h1>
+    <p class="subtitle">Version Web - Aucune installation requise</p>
+  </div>
+
+  <div class="container">
+    <div class="instructions">
+      <h3>📖 Comment utiliser</h3>
+      <ol>
+        <li>Ouvrez <a href="https://orteil.dashnet.org/cookieclicker/" target="_blank" style="color: #e67e22;">Cookie Clicker</a> dans un autre onglet</li>
+        <li>Revenez sur cette page</li>
+        <li>Cliquez sur "🚀 ACTIVER L'ASSISTANT"</li>
+        <li>Les contrôles apparaîtront automatiquement</li>
+      </ol>
+      <p style="margin-top: 10px; font-size: 13px; color: #aaa;">
+        💡 Astuce : Vous pouvez aussi glisser-déposer ce bouton dans vos favoris et cliquer dessus sur Cookie Clicker :
+      </p>
+      <div class="bookmarklet" onclick="copyBookmarklet()" title="Cliquez pour copier">
+        📑 Copier le Bookmarklet
+      </div>
+    </div>
+
+    <div class="card activation-section">
+      <button class="btn-primary" id="activateBtn" onclick="activateAssistant()">
+        🚀 ACTIVER L'ASSISTANT
+      </button>
+      <div id="status" class="status hidden"></div>
+    </div>
+
+    <div id="controlsSection" class="hidden">
+      <div class="card">
+        <h2>🤖 Automatisation</h2>
+        <div class="controls">
+          <div class="control-item">
+            <span>Auto-Clicker</span>
+            <label class="switch">
+              <input type="checkbox" id="autoClicker" onchange="toggleFeature('autoClicker')">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="control-item">
+            <span>Auto-Golden</span>
+            <label class="switch">
+              <input type="checkbox" id="autoGolden" onchange="toggleFeature('autoGolden')">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="control-item">
+            <span>Auto-Wrinklers</span>
+            <label class="switch">
+              <input type="checkbox" id="autoWrinklers" onchange="toggleFeature('autoWrinklers')">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="control-item">
+            <span>Auto-Achat</span>
+            <label class="switch">
+              <input type="checkbox" id="autoBuy" onchange="toggleFeature('autoBuy')">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="control-item" style="margin-top: 15px;">
+          <span>Vitesse Auto-Click (CPS)</span>
+          <div class="speed-control">
+            <input type="range" id="clickSpeed" min="1" max="100" value="10" 
+                   oninput="updateClickSpeed(this.value)">
+            <span class="speed-value" id="speedValue">10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Statistiques & Conseils</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Cookies</div>
+            <div class="stat-value" id="cookieCount">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">CPS</div>
+            <div class="stat-value" id="cps">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Meilleur Achat</div>
+            <div class="stat-value" id="bestBuy" style="font-size: 14px;">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Temps restant</div>
+            <div class="stat-value" id="timeToBuy">-</div>
+          </div>
+        </div>
+        <div id="recommendations"></div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Actions Rapides</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+          <button class="btn-secondary" onclick="sendCommand('popWrinklers')">
+            💥 Pop Wrinklers
+          </button>
+          <button class="btn-secondary" onclick="sendCommand('buyBest')">
+            🛒 Acheter Meilleur
+          </button>
+          <button class="btn-secondary" onclick="sendCommand('clickGolden')">
+            🌟 Click Golden
+          </button>
+          <button class="btn-secondary" onclick="sendCommand('exportSave')">
+            💾 Exporter Save
+          </button>
+          <button class="btn-secondary" onclick="sendCommand('castSpell')">
+            ✨ Sort Grimoire
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Cookie Clicker Pro Assistant - Version Web Privée</p>
+    <p>Fonctionne avec Cookie Clicker sur https://orteil.dashnet.org/cookieclicker/</p>
+  </footer>
+
+  <script>
+    // Check if Cookie Clicker tab exists
+    async function findCookieClickerTab() {
+      try {
+        const tabs = await chrome.tabs.query({});
+        return tabs.find(tab => 
+          tab.url && tab.url.includes('dashnet.org/cookieclicker')
+        );
+      } catch (e) {
+        return null;
+      }
+    }
+
+    let gameTabId = null;
+    let updateInterval = null;
+
+    async function activateAssistant() {
+      const btn = document.getElementById('activateBtn');
+      const status = document.getElementById('status');
+
+      try {
+        // Try to find Cookie Clicker tab
+        const tabs = await new Promise((resolve) => {
+          chrome.tabs.query({}, resolve);
+        });
+
+        const gameTab = tabs.find(tab => 
+          tab.url && tab.url.includes('dashnet.org/cookieclicker')
+        );
+
+        if (!gameTab) {
+          showStatus('error', 'Cookie Clicker non trouvé. Ouvrez le jeu d\'abord!');
+          return;
+        }
+
+        gameTabId = gameTab.id;
+
+        // Inject the assistant script
+        await chrome.scripting.executeScript({
+          target: { tabId: gameTabId },
+          func: injectAssistant
+        });
+
+        showStatus('success', '✅ Assistant activé avec succès!');
+        document.getElementById('controlsSection').classList.remove('hidden');
+        btn.disabled = true;
+        btn.textContent = '✅ DÉJÀ ACTIF';
+
+        // Start updating stats
+        updateInterval = setInterval(updateStats, 1000);
+
+      } catch (error) {
+        showStatus('error', 'Erreur: ' + error.message);
+        console.error(error);
+      }
+    }
+
+    function showStatus(type, message) {
+      const status = document.getElementById('status');
+      status.className = 'status ' + type;
+      status.textContent = message;
+      status.classList.remove('hidden');
+    }
+
+    async function sendCommand(command) {
+      if (!gameTabId) return;
+
+      try {
+        await chrome.tabs.sendMessage(gameTabId, { 
+          action: command,
+          timestamp: Date.now()
+        });
+      } catch (e) {
+        console.error('Command failed:', e);
+      }
+    }
+
+    async function toggleFeature(feature) {
+      const enabled = document.getElementById(feature).checked;
+      await sendCommand(feature);
+    }
+
+    async function updateClickSpeed(value) {
+      document.getElementById('speedValue').textContent = value;
+      await sendCommand('setSpeed:' + value);
+    }
+
+    async function updateStats() {
+      if (!gameTabId) return;
+
+      try {
+        const response = await chrome.tabs.sendMessage(gameTabId, { 
+          action: 'getStats',
+          timestamp: Date.now()
+        });
+
+        if (response) {
+          document.getElementById('cookieCount').textContent = formatNumber(response.cookies);
+          document.getElementById('cps').textContent = formatNumber(response.cps);
+          document.getElementById('bestBuy').textContent = response.bestBuy || '-';
+          document.getElementById('timeToBuy').textContent = response.timeToBuy || '-';
+
+          // Update recommendations
+          const recsDiv = document.getElementById('recommendations');
+          if (response.recommendations && response.recommendations.length > 0) {
+            recsDiv.innerHTML = response.recommendations.map(rec => `
+              <div class="recommendation ${rec.type}">
+                <strong>${rec.title}</strong><br>
+                ${rec.description}
+              </div>
+            `).join('');
+          }
+        }
+      } catch (e) {
+        // Silent fail - game might be loading
+      }
+    }
+
+    function formatNumber(num) {
+      if (!num) return '-';
+      if (num >= 1e12) return (num / 1e12).toFixed(2) + 'T';
+      if (num >= 1e9) return (num / 1e9).toFixed(2) + 'B';
+      if (num >= 1e6) return (num / 1e6).toFixed(2) + 'M';
+      if (num >= 1e3) return (num / 1e3).toFixed(2) + 'K';
+      return Math.floor(num).toString();
+    }
+
+    function copyBookmarklet() {
+      const code = `javascript:(function(){${injectAssistant.toString()};injectAssistant();})();`;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('Bookmarklet copié! Créez un favori avec ce code.');
+      });
+    }
+
+    // The actual assistant code to inject
+    function injectAssistant() {
+      if (window.cookieClickerAssistant) {
+        console.log('[CCA] Already running');
+        return;
+      }
+
+      window.cookieClickerAssistant = {
+        autoClicker: false,
+        autoGolden: false,
+        autoWrinklers: false,
+        autoBuy: false,
+        clickSpeed: 10,
+        clickInterval: null,
+        checkInterval: null
+      };
+
+      const CCA = window.cookieClickerAssistant;
+
+      // Message listener
+      chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+        handleCommand(request.action);
+        sendResponse({ success: true });
+        return true;
+      });
+
+      function handleCommand(cmd) {
+        switch(cmd) {
+          case 'autoClicker':
+            CCA.autoClicker = !CCA.autoClicker;
+            updateAutoClicker();
+            break;
+          case 'autoGolden':
+            CCA.autoGolden = !CCA.autoGolden;
+            break;
+          case 'autoWrinklers':
+            CCA.autoWrinklers = !CCA.autoWrinklers;
+            break;
+          case 'autoBuy':
+            CCA.autoBuy = !CCA.autoBuy;
+            break;
+          case 'popWrinklers':
+            popAllWrinklers();
+            break;
+          case 'buyBest':
+            buyBestItem();
+            break;
+          case 'clickGolden':
+            clickAllGolden();
+            break;
+          case 'exportSave':
+            exportSave();
+            break;
+          case 'castSpell':
+            castBestSpell();
+            break;
+          case 'getStats':
+            return getStats();
+        }
+
+        if (cmd.startsWith('setSpeed:')) {
+          CCA.clickSpeed = parseInt(cmd.split(':')[1]);
+          updateAutoClicker();
+        }
+      }
+
+      function updateAutoClicker() {
+        if (CCA.clickInterval) {
+          clearInterval(CCA.clickInterval);
+          CCA.clickInterval = null;
+        }
+        if (CCA.autoClicker) {
+          const interval = Math.max(1, 1000 / CCA.clickSpeed);
+          CCA.clickInterval = setInterval(() => {
+            if (Game && Game.BigCookie) {
+              Game.BigCookie.click();
+            }
+          }, interval);
+        }
+      }
+
+      function clickAllGolden() {
+        if (!Game || !Game.shimmers) return;
+        Game.shimmers.forEach(s => {
+          if (s.type === 'golden' || s.type === 'wrath') s.pop();
+        });
+      }
+
+      function popAllWrinklers() {
+        if (!Game || !Game.wrinklers) return;
+        Game.wrinklers.forEach(w => {
+          if (w.close === 1) w.hp = 0;
+        });
+      }
+
+      function buyBestItem() {
+        const best = calculateBestBuy();
+        if (best) buyItem(best);
+      }
+
+      function calculateBestBuy() {
+        if (!Game || !Game.ObjectsById) return null;
+        let best = null, bestEff = 0;
+        
+        Game.ObjectsById.forEach((obj, id) => {
+          if (obj.locked) return;
+          const cost = obj.getPrice();
+          const cps = obj.cps(obj);
+          const eff = cps / cost;
+          if (eff > bestEff && Game.cookies >= cost) {
+            bestEff = eff;
+            best = { type: 'building', id, name: obj.name, cost };
+          }
+        });
+        return best;
+      }
+
+      function buyItem(item) {
+        if (!item || !Game) return;
+        if (item.type === 'building') {
+          Game.ObjectsById[item.id].buy();
+        }
+      }
+
+      function castBestSpell() {
+        const grimoire = Game.Objects['Wizard tower']?.minigame;
+        if (!grimoire) return;
+        const spells = grimoire.spells;
+        if (grimoire.magic >= spells['force the hand of fate'].costMin) {
+          grimoire.castSpell(spells['force the hand of fate']);
+        }
+      }
+
+      function exportSave() {
+        if (!Game) return;
+        const save = Game.WriteSave(1);
+        navigator.clipboard.writeText(save);
+        Game.Notify('Assistant', 'Save copiée!', [16,5]);
+      }
+
+      function getStats() {
+        if (!Game) return null;
+        const best = calculateBestBuy();
+        let timeToBuy = '-';
+        if (best && Game.cookiesPs > 0) {
+          const needed = best.cost - Game.cookies;
+          const secs = Math.ceil(needed / Game.cookiesPs);
+          timeToBuy = secs < 60 ? secs + 's' : secs < 3600 ? Math.ceil(secs/60) + 'm' : (secs/3600).toFixed(1) + 'h';
+        }
+
+        const recs = [];
+        if (best) recs.push({ type: 'info', title: '💡 Conseil', description: `Achetez ${best.name}` });
+        if (Game.shimmers?.length > 0) recs.push({ type: 'warning', title: '🌟 Golden Cookie!', description: 'Cliquez vite!' });
+
+        return {
+          cookies: Game.cookies,
+          cps: Game.cookiesPs,
+          bestBuy: best?.name || '-',
+          timeToBuy,
+          recommendations: recs
+        };
+      }
+
+      // Main loop
+      CCA.checkInterval = setInterval(() => {
+        if (!Game) return;
+        if (CCA.autoGolden) clickAllGolden();
+        if (CCA.autoWrinklers) {
+          Game.wrinklers?.forEach(w => {
+            if (w.close === 1 && w.sucked > 0) w.hp = 0;
+          });
+        }
+        if (CCA.autoBuy) {
+          const best = calculateBestBuy();
+          if (best && Game.cookies >= best.cost) buyItem(best);
+        }
+      }, 100);
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (!e.ctrlKey || !e.shiftKey) return;
+        switch(e.key.toLowerCase()) {
+          case 'a': 
+            e.preventDefault();
+            CCA.autoClicker = !CCA.autoClicker;
+            updateAutoClicker();
+            break;
+          case 'g':
+            e.preventDefault();
+            popAllWrinklers();
+            break;
+          case 'b':
+            e.preventDefault();
+            buyBestItem();
+            break;
+        }
+      });
+
+      console.log('[CCA] Cookie Clicker Assistant injected!');
+      Game.Notify('Assistant', 'Cookie Clicker Pro Assistant actif!\nCtrl+Shift+A: Auto-click', [16,5]);
+    }
+  </script>
+</body>
+</html>
